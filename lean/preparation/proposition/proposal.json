@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$",
+      "id": "series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(0)=a(1)=1$",
+      "id": "normalization",
+      "lean_fragment": "coeff 0 A = 1 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient uses the formal inverse of $A(x)$, which exists over $\\mathbb{Z}$ because $a(0)=1$. The inner series has zero coefficient at degree $0$, so the formal composition is defined.",
+      "id": "formal_composition",
+      "lean_fragment": "A.subst (X * invOfUnit A 1 ^ (k ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[x^k]\\,A\\!\\left(\\frac{x}{A(x)^{k^2}}\\right)=0\n\\qquad(k>1).\n$$",
+      "id": "diagonal_vanishing",
+      "lean_fragment": "(∀ k : ℕ, 1 < k → coeff k (A.subst (X * invOfUnit A 1 ^ (k ^ 2))) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $n^2\\mid a(n)$ for every positive integer $n$.",
+      "id": "square_divisibility",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (n : ℤ) ^ 2 ∣ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a03f3b3d05a366207da73b9f5c57d9874bf7ee5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target treats the displayed identities as hypotheses on an ordinary formal series and states the integer divisibility conclusion for every positive index.",
+      "credit": "Paul D. Hanna is credited for the conjecture in the OEIS A292394 entry dated September 15, 2017. The pinned TrureTuring declaration supplies the affirmative formal result.",
+      "motivation": "The diagonal equations define a normalized integer generating series. The conjecture asks how the square appearing in each substitution exponent constrains the corresponding coefficient.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ satisfy $a(0)=a(1)=1$ and the diagonal vanishing equations\n$$\n[x^k]\\,A\\!\\left(\\frac{x}{A(x)^{k^2}}\\right)=0\n\\qquad(k>1).\n$$\n\nProve that $n^2\\mid a(n)$ for every positive integer $n$.",
+      "title": "Hanna’s square-index divisibility conjecture for OEIS A292394"
+    },
+    "zh": {
+      "contribution": "Lean 将初值和复合级数的对角项等式写成假设，并在整数中对每个正下标陈述平方整除结论。",
+      "credit": "猜想归于 Paul D. Hanna，出处为署名日期为 2017 年 9 月 15 日的 OEIS A292394 条目。固定版本的 TrureTuring 声明给出肯定的形式化解答。",
+      "motivation": "对角项消失条件确定一个归一化的整数系数生成级数。猜想考察代入指数中的下标平方对相应系数的整除约束。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$，其中 $a(0)=a(1)=1$，并满足下列对角项消失条件。\n$$\n[x^k]\\,A\\!\\left(\\frac{x}{A(x)^{k^2}}\\right)=0\n\\qquad(k>1).\n$$\n\n证明对每个正整数 $n$，都有 $n^2\\mid a(n)$。",
+      "title": "Hanna 关于 OEIS A292394 的下标平方整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111334-E0B8-hanna-a292394-square-index-divisibility",
+  "review_scope": {
+    "boundary_cases": "Degrees zero and one fix the normalization. The diagonal equations begin at degree two, and the divisibility conclusion begins at degree one.",
+    "correspondence": {
+      "conclusion": "The conclusion is integer divisibility by n squared at every natural index n with 1 ≤ n, with n squared as divisor and a(n) as dividend.",
+      "correspondence": "After specializing the fixed uniqueness theorem to the square exponent, every series covered by the target is the A292394 canonical series whose coefficients occur in the fixed divisibility theorem.",
+      "definitions": "The ordinary generating function is an element of PowerSeries ℤ. Coeff n A is a(n), and substitution uses X multiplied by the k² power of the formal unit inverse.",
+      "hypotheses": "The frozen target uses a(0) = a(1) = 1 and a vanishing substituted coefficient of degree k at every natural index k greater than one.",
+      "reviewer": "site-review-MVF2if2K9dWuJihuljTkup9DgsIbsNKa9s9XncZd7F0",
+      "scope": "The A292395 quotient names the equivalent integrality assertion. The A266489 comments and the A300734 double-square exponent describe distinct normalized series outside this target.",
+      "source_statement": "A292394 NAME specifies diagonal vanishing, DATA and EXAMPLE give the normalized series, and COMMENTS asks for square-index divisibility at every positive index."
+    },
+    "dependencies": "The target uses Mathlib formal power series inversion and substitution. The reference solution uses the pinned uniqueness and A292394 divisibility declarations.",
+    "domains": "All coefficients and divisibility are over ℤ. The summation degrees, diagonal indices, and divisibility indices are natural numbers.",
+    "nonvacuity": "The pinned generating_equation declaration produces a series satisfying the initial conditions and every required diagonal relation at the square exponent.",
+    "preparer": "site-publication-2a03f3b3d05a366207da73b9f5c57d9874bf7ee5",
+    "reviewer": "site-review-MVF2if2K9dWuJihuljTkup9DgsIbsNKa9s9XncZd7F0",
+    "source_sha256": "8153d9ee1b470218961fcbb94e9abb68c463d1fb80cff477681ea926d3f6f087",
+    "target_digest": "f902bb34046c552d96c36f71aa1a6c39afabcbbb27d042fce8ecea45223db4e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A292394, COMMENTS (%C), “a(n) is divisible by n^2 for n>=1 (conjecture): A292395(n) = a(n)/n^2.” The defining equation is in NAME (%N) and the initial terms 1, 1 are in DATA and EXAMPLE (%e).",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring project proves the full conjecture in D5.S1.Recurrence.Residue.DiagonalVanishingIndexDivisibility.hanna_conjecture_a292394 at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. Its generating_unique theorem identifies every series with the specified normalization and exponent k² with its canonical series.",
+    "revision": "2a03f3b3d05a366207da73b9f5c57d9874bf7ee5",
+    "sha256": "8153d9ee1b470218961fcbb94e9abb68c463d1fb80cff477681ea926d3f6f087"
+  },
+  "source_digest": "8153d9ee1b470218961fcbb94e9abb68c463d1fb80cff477681ea926d3f6f087",
+  "sources": {
+    "README.md": {
+      "sha256": "8153d9ee1b470218961fcbb94e9abb68c463d1fb80cff477681ea926d3f6f087"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Hanna's square-index divisibility conjecture for OEIS A292394. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    coeff 0 A = 1 →\n    coeff 1 A = 1 →\n    (∀ k : ℕ, 1 < k → coeff k (A.subst (X * invOfUnit A 1 ^ (k ^ 2))) = 0) →\n    ∀ n : ℕ, 1 ≤ n → (n : ℤ) ^ 2 ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "f902bb34046c552d96c36f71aa1a6c39afabcbbb27d042fce8ecea45223db4e0"
+  },
+  "target_id": "proposition"
+}

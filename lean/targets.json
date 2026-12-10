@@ -24,6 +24,30 @@
           "value": "这条猜想断言，对角项消失条件保证每个正下标对应的商 $a(n)/n^2$ 都是整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees zero and one fix the normalization. The diagonal equations begin at degree two, and the divisibility conclusion begins at degree one.",
+        "correspondence": {
+          "conclusion": "The conclusion is integer divisibility by n squared at every natural index n with 1 ≤ n, with n squared as divisor and a(n) as dividend.",
+          "correspondence": "After specializing the fixed uniqueness theorem to the square exponent, every series covered by the target is the A292394 canonical series whose coefficients occur in the fixed divisibility theorem.",
+          "definitions": "The ordinary generating function is an element of PowerSeries ℤ. Coeff n A is a(n), and substitution uses X multiplied by the k² power of the formal unit inverse.",
+          "hypotheses": "The frozen target uses a(0) = a(1) = 1 and a vanishing substituted coefficient of degree k at every natural index k greater than one.",
+          "reviewer": "site-review-MVF2if2K9dWuJihuljTkup9DgsIbsNKa9s9XncZd7F0",
+          "scope": "The A292395 quotient names the equivalent integrality assertion. The A266489 comments and the A300734 double-square exponent describe distinct normalized series outside this target.",
+          "source_statement": "A292394 NAME specifies diagonal vanishing, DATA and EXAMPLE give the normalized series, and COMMENTS asks for square-index divisibility at every positive index."
+        },
+        "dependencies": "The target uses Mathlib formal power series inversion and substitution. The reference solution uses the pinned uniqueness and A292394 divisibility declarations.",
+        "domains": "All coefficients and divisibility are over ℤ. The summation degrees, diagonal indices, and divisibility indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "1a914488e0ea78b20baa8efe6f1b5342bc6ed7be7f7e2ee76dc3af88d035347d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "829285074e3471355418a251e7da21e86cabf947c65f4a0b5f00b28718fd9303"
+        },
+        "nonvacuity": "The pinned generating_equation declaration produces a series satisfying the initial conditions and every required diagonal relation at the square exponent.",
+        "preparer": "site-publication-2a03f3b3d05a366207da73b9f5c57d9874bf7ee5",
+        "reviewer": "site-review-MVF2if2K9dWuJihuljTkup9DgsIbsNKa9s9XncZd7F0",
+        "source_sha256": "8153d9ee1b470218961fcbb94e9abb68c463d1fb80cff477681ea926d3f6f087",
+        "target_digest": "f902bb34046c552d96c36f71aa1a6c39afabcbbb27d042fce8ecea45223db4e0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "2a03f3b3d05a366207da73b9f5c57d9874bf7ee5",
         "sha256": "8153d9ee1b470218961fcbb94e9abb68c463d1fb80cff477681ea926d3f6f087"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f902bb34046c552d96c36f71aa1a6c39afabcbbb27d042fce8ecea45223db4e0"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series starts at degree zero, and the two initial coefficients are included in the formal object. The conclusion starts at degree one.",
+      "clause": "series",
+      "conclusion": "The conjecture asserts square-index divisibility coefficient by coefficient in this same series for each positive index.",
+      "definitions": "The symbol a(n) denotes coeff n A, the coefficient of x to degree n. PowerSeries ℤ is the ring of ordinary formal series with integer coefficients.",
+      "dependencies": "The fixed generating_unique statement identifies every series satisfying the listed conditions with generatingSeries for precisely this exponent function.",
+      "hypotheses": "The following two coefficient equalities and the complete diagonal vanishing premise qualify the series in the outer universal quantifier.",
+      "nonvacuity": "The fixed generating_equation declaration gives a normalized integer power series at the exponent function k ↦ k².",
+      "quantifiers": "The outer binder ranges over every integer-coefficient formal series. The later numeric binders range over natural indices.",
+      "scope_and_credit": "The series is the normalized A292394 series from Hanna’s OEIS heading, OFFSET, DATA and EXAMPLE. TrureTuring supplies its Lean construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient determines the unit inverse. The linear coefficient is fixed to one and is outside the vanishing range.",
+      "clause": "normalization",
+      "conclusion": "The normalized series then satisfies the square-divisibility claim at every positive index, including coefficient one.",
+      "definitions": "The two expressions coeff 0 A and coeff 1 A recover the coefficients of x⁰ and x¹ in the ordinary generating series.",
+      "dependencies": "The constant coefficient equality authorizes the use of invOfUnit A 1 as the inverse, and both equalities are premises of generating_unique.",
+      "hypotheses": "DATA starts at offset zero with terms 1, 1. EXAMPLE starts with 1 + x, and the PARI definition starts its coefficient vector at [1, 1].",
+      "nonvacuity": "The fixed generating_equation statement asserts both initial coefficients equal to one together with the diagonal condition.",
+      "quantifiers": "For each series in the outer binder, the hypotheses independently specify coefficient zero and coefficient one.",
+      "scope_and_credit": "These initial values record Hanna’s A292394 normalization, directly visible in OEIS DATA and EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero constant term of the inner series holds by its factor X. The inverse exists over the integers at the specified constant term one.",
+      "clause": "formal_composition",
+      "conclusion": "The substituted series supplies the coefficient whose vanishing is required, and the final conclusion concerns the original series A.",
+      "definitions": "The quotient x divided by A(x) to the k² power is X multiplied by the k² power of invOfUnit A 1. Subst gives formal composition into A.",
+      "dependencies": "The Target imports Mathlib power-series inverse and substitution. The fixed uniqueness statement uses the identical inner series and operation.",
+      "hypotheses": "Constant coefficient one makes A a unit over the integers. Multiplication by X makes the inner series have constant coefficient zero.",
+      "nonvacuity": "The canonical formal series supplied by generating_equation instantiates these inverse and substitution operations together.",
+      "quantifiers": "The same normalized series A is used in the inner argument at each natural index k in the vanishing range.",
+      "scope_and_credit": "The formal inverse interpretation makes explicit the quotient in Hanna’s A292394 NAME field. The Target formalizes it over the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required equation is at k = 2. The OEIS displayed degree-one diagonal coefficient is one, consistent with the strict cutoff.",
+      "clause": "diagonal_vanishing",
+      "conclusion": "The vanishing premise is used to conclude square-index divisibility of the original coefficient coeff n A for each positive n.",
+      "definitions": "Coeff k of the substitution is [x^k] of the composed A. The exponent is the square of the diagonal index, with the full power in the denominator.",
+      "dependencies": "Specializing generating_unique at k ↦ k² consumes the identical premise and identifies A with the canonical series.",
+      "hypotheses": "The entire diagonal equation is an assumption on A, in addition to the constant and linear coefficient conditions.",
+      "nonvacuity": "Specializing generating_equation at k ↦ k² gives all such equations for a normalized series at once.",
+      "quantifiers": "For every natural k strictly greater than one, the extracted coefficient is at the same index k that sets the exponent k².",
+      "scope_and_credit": "This is the exponent and cutoff stated in Hanna’s A292394 NAME. TrureTuring supplies the matching fixed uniqueness declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the divisor is 1 and the coefficient is 1. Index zero is outside the conclusion and inside the normalization.",
+      "clause": "square_divisibility",
+      "conclusion": "The direction is (n : ℤ) ^ 2 divides coeff n A, which is equivalent to integrality of a(n)/n² at positive indices.",
+      "definitions": "The divisor is the square of n after casting to ℤ. The dividend is coeff n A, the integer a(n) in the ordinary generating series.",
+      "dependencies": "The fixed wrapper uses generating_unique and then hanna_conjecture_a292394. The definition of generatingSeries and coeff_mk identify its coefficients.",
+      "hypotheses": "The conclusion uses the two initial coefficients and the full set of diagonal equations established as premises on the given series.",
+      "nonvacuity": "The pinned construction supplies the series, and the theorem evaluates the exact coefficient family a (fun m => m ^ 2) at all positive indices.",
+      "quantifiers": "The concluding binder ranges over each natural index n with 1 ≤ n. The OEIS wording “for n>=1” specifies the same unbounded range.",
+      "scope_and_credit": "Hanna’s A292394 COMMENTS states the conjecture and the A292395 quotient. The fixed TrureTuring theorem provides the full affirmative result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "829285074e3471355418a251e7da21e86cabf947c65f4a0b5f00b28718fd9303",
+  "repository": "lean4human/L4H-20261210-111334-E0B8-hanna-a292394-square-index-divisibility",
+  "reviewer_operation": "site-review-MVF2if2K9dWuJihuljTkup9DgsIbsNKa9s9XncZd7F0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A292394 NAME, DATA, OFFSET, EXAMPLE and COMMENTS jointly identify the normalized integer series, the strict diagonal cutoff, and the complete positive-index divisibility conjecture. The five anchored clauses cover the domain, both initial coefficients, the formal quotient and composition, every required vanishing equation, and the exact divisibility conclusion. The A292395 quotient in the same comment is equivalent at every positive index. The other cross-referenced conjectures have different defining exponents or conclusions.",
+  "source_digest": "8153d9ee1b470218961fcbb94e9abb68c463d1fb80cff477681ea926d3f6f087",
+  "target_id": "proposition"
+}
